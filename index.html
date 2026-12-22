@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experimento: revivir una amistad</title>
+<meta name="claude:search" content="Página interactiva para una mejor amiga con temática de anime: un título petrificado que revive con un frasco, tabla periódica de la amistad con cartas que se voltean, tres murallas que se rompen al tocarlas, un medidor de cariño que llega a diez mil millones por ciento y una carta final. Inspirada en Dr. Stone y Shingeki no Kyojin, en tonos verde laboratorio y piedra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+
+<header class="hero">
+  <h1 id="title" class="stone"></h1>
+  <p id="sub">Alguien lleva demasiado tiempo hecho piedra. La ciencia dice que hay una solución.</p>
+  <button class="flask" id="revive" type="button">Aplicar líquido de revivir</button>
+  <div class="days" id="days"></div>
+</header>
+
+<section class="sec" id="s1">
+  <h2>La tabla periódica de nuestra amistad</h2>
+  <p>Cada elemento es un motivo. Toca para descubrirlo.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="s2">
+  <h2>Las tres murallas</h2>
+  <p>Tócalas una y otra vez hasta que caigan. Detrás hay algo para ti.</p>
+  <div id="walls"></div>
+  <div class="fin" id="fin">Ninguna muralla sirve contra esta amistad.</div>
+</section>
+
+<section class="sec gauge" id="s3">
+  <h2>¿Cuánto te quiero?</h2>
+  <p>Mantén presionado el botón y mide tú misma.</p>
+  <div class="big" id="val">0%</div>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <button class="hold" id="hold" type="button">Mantén presionado</button>
+  <div class="done" id="done"></div>
+</section>
+
+<!-- Mini-juego pastel inspirado en My Little Pony (sin personajes ni logos) -->
+<section class="sec" id="s5">
+  <h2>El hechizo de la amistad</h2>
+  <p>Magia pastel como en My Little Pony: toca las 8 chispas para llenar el frasco de la amistad.</p>
+  <div class="magic">
+    <div class="magic-top">
+      <span class="magic-score" id="magicScore" aria-live="polite">0 / 8 chispas</span>
+      <button class="magic-btn" id="magicStart" type="button">Lanzar hechizo</button>
+    </div>
+    <div class="stage" id="stage">
+      <p class="magic-hint">Toca «Lanzar hechizo» y atrapa las 8 chispas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Galería de fotos: los nombres son los archivos reales de assets/ -->
+<section class="sec" id="fotos">
+  <h2>Nuestros recuerdos</h2>
+  <p>Toca una foto para verla grande.</p>
+  <div class="gal">
+    <img src="assets/images.jpeg" alt="Recuerdo 1" loading="lazy" tabindex="0" role="button">
+    <img src="assets/images (1).jpeg" alt="Recuerdo 2" loading="lazy" tabindex="0" role="button">
+    <img src="assets/images (2).jpeg" alt="Recuerdo 3" loading="lazy" tabindex="0" role="button">
+    <img src="assets/images (3).jpeg" alt="Recuerdo 4" loading="lazy" tabindex="0" role="button">
+    <img src="assets/images (4).jpeg" alt="Recuerdo 5" loading="lazy" tabindex="0" role="button">
+    <img src="assets/images (5).jpeg" alt="Recuerdo 6" loading="lazy" tabindex="0" role="button">
+    <img src="assets/images (6).jpeg" alt="Recuerdo 7" loading="lazy" tabindex="0" role="button">
+    <img src="assets/HEI7GFVY55CMLG4SANRP6WJIOE.jpg" alt="Recuerdo 8" loading="lazy" tabindex="0" role="button">
+    <img src="assets/filters_quality(95)format(webp).webp" alt="Recuerdo 9" loading="lazy" tabindex="0" role="button">
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="letter">
+    <div id="text"></div>
+    <p class="sign" id="sign"></p>
+  </div>
+</section>
+
+<footer>Fin del experimento. Resultado: amistad confirmada.</footer>
+
+<!-- Foto ampliada a pantalla completa (oculta hasta que se toca una foto) -->
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada. Toca para cerrar." tabindex="-1" hidden>
+  <img id="zoomImg" alt="">
+</div>
+
+<!-- Música de fondo: el primer audio de assets/ (OP de Dr. Stone) -->
+<audio id="bgm" src="assets/YTSave.to_YouTube_Media_34wlhlQpidc_ＴＶアニメ-Ｄｒ-ＳＴＯＮＥ-第2期OP-楽園-ノンクレジット映像-毎週木曜日-好評放送-配信中_009_vbr.mp3" loop preload="auto"></audio>
+<button id="mute" type="button" aria-label="Pausar música" title="Pausar música" hidden>♪</button>
+
+<script src="script.js"></script>
+</body>
+</html>
