@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Experimento: revivir una amistad</title>
-<meta name="description" content="Página interactiva para Hanna: un título petrificado que revive, tabla periódica, laboratorio, hechizo pastel, tres murallas, Chiikawa, rincón kawaii, medidor de cariño, pastel de cumpleaños, galería de recuerdos y carta final.">
+<meta name="description" content="Página interactiva para Hanna: un título petrificado que revive, tabla periódica, laboratorio, hechizo pastel, tres murallas, Chiikawa, rincón kawaii, medidor de cariño, pastel de cumpleaños, canciones favoritas, minijuegos, misiones con insignias, galería de recuerdos y carta final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -29,8 +29,10 @@
       <a href="#kawaii">06 Kawaii</a>
       <a href="#s3">07 Medidor</a>
       <a href="#cumple">08 Cumpleaños</a>
-      <a href="#fotos">09 Recuerdos</a>
-      <a href="#s4">10 Carta</a>
+      <a href="#canciones">09 Canciones</a>
+      <a href="#misiones">10 Misiones</a>
+      <a href="#fotos">11 Recuerdos</a>
+      <a href="#s4">12 Carta</a>
     </div>
   </div>
   <div class="topbar-progress" aria-hidden="true"><i id="progress"></i></div>
@@ -80,6 +82,7 @@
   <!-- ===== CAPÍTULO 02 · DR. STONE ===== -->
   <section class="sec saga saga--stone" id="dr-stone" data-track="drstone" aria-labelledby="t-dr-stone">
     <img class="deco deco--senku" src="assets/84bd2d7071d684ec3a588a0f84c87b3f.png" alt="" aria-hidden="true" loading="lazy">
+    <img class="deco deco--ryusui" src="assets/mvqr51une3ld1.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <p class="kicker">Capítulo 02 · Dr. Stone</p>
     <h2 id="t-dr-stone">El Reino de la Ciencia</h2>
     <p class="lead">Senku no se rinde nunca, y tú tampoco. Aquí van algunos recuerdos de cuando reconstruíamos el mundo contigo.</p>
@@ -110,10 +113,39 @@
         <button class="lab-reset" id="labReset" type="button" hidden>Reiniciar experimento</button>
       </div>
     </div>
+
+    <!-- Minijuego: Revive a todos (Dr. Stone) -->
+    <div class="juego juego--revive" id="juegoRevive" data-juego="revive">
+      <div class="juego-head">
+        <div>
+          <h3 class="juego-title">Revive a todos</h3>
+          <p class="juego-hint">Toca cada estatua varias veces para romper la piedra y devolverle el color. Encadena revividas rápido para subir el combo.</p>
+        </div>
+        <button class="juego-start" id="reviveStart" type="button">Empezar</button>
+      </div>
+      <div class="juego-hud" aria-live="polite">
+        <span class="juego-stat">Tiempo <strong id="reviveTiempo">40</strong> s</span>
+        <span class="juego-stat">Humanidad <strong id="revivePct">0 %</strong></span>
+        <span class="juego-stat">Estatuas <strong id="reviveCuenta">0 / 12</strong></span>
+        <span class="juego-stat">Combo <strong id="reviveCombo">×1</strong></span>
+      </div>
+      <div class="juego-campo">
+        <div class="juego-stage revive-stage" id="reviveStage" tabindex="0" aria-label="Estatuas petrificadas: toca cada una varias veces para revivirla"></div>
+        <div class="juego-pausa" id="revivePausa" role="dialog" aria-label="Juego en pausa" hidden>
+          <p class="juego-pausa-txt">Juego en pausa</p>
+          <button class="juego-continuar" id="reviveContinuar" type="button">Continuar</button>
+        </div>
+      </div>
+      <p class="juego-msg" id="reviveMsg" aria-live="polite">Pulsa «Empezar» y revive 12 estatuas antes de que se acabe el tiempo.</p>
+      <button class="juego-again" id="reviveOtra" type="button" hidden>Jugar de nuevo</button>
+    </div>
   </section>
 
   <!-- ===== CAPÍTULO 03 · MY LITTLE PONY (MINI-JUEGO PASTEL) ===== -->
   <section class="sec saga saga--magic" id="mlp" data-track="drstone" aria-labelledby="t-mlp">
+    <!-- Como My Little Pony no trae PNG transparente, uso dos medallones circulares con sus ilustraciones -->
+    <img class="deco deco--mlp deco--mlp-twilight" src="assets/images (22).jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="deco deco--mlp deco--mlp-rarity" src="assets/images (24).jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <p class="kicker">Capítulo 03 · My Little Pony</p>
     <h2 id="t-mlp">El hechizo de la amistad</h2>
     <p class="lead">Magia pastel como en My Little Pony: toca las 8 chispas para llenar el frasco de la amistad.</p>
@@ -130,11 +162,39 @@
         <p class="magic-hint">Toca «Lanzar hechizo» y atrapa las 8 chispas.</p>
       </div>
     </div>
+
+    <!-- Minijuego: Atrapa la magia (My Little Pony) -->
+    <div class="juego juego--magia" id="juegoMagia" data-juego="magia">
+      <div class="juego-head">
+        <div>
+          <h3 class="juego-title">Atrapa la magia</h3>
+          <p class="juego-hint">Arrastra el dedo o el mouse para mover la canasta (o usa ← →). Atrapa estrellas, corazones y cupcakes; esquiva las nubes de tormenta.</p>
+        </div>
+        <button class="juego-start" id="magiaStart" type="button">Empezar</button>
+      </div>
+      <div class="juego-hud" aria-live="polite">
+        <span class="juego-stat">Tiempo <strong id="magiaTiempo">40</strong> s</span>
+        <span class="juego-stat">Magia <strong id="magiaScore">0 / 15</strong></span>
+        <span class="juego-stat">Vidas <strong id="magiaVidas">💖💖💖</strong></span>
+        <span class="juego-stat">Combo <strong id="magiaCombo">×1</strong></span>
+      </div>
+      <div class="juego-campo">
+        <div class="juego-stage magia-stage" id="magiaStage" tabindex="0" aria-label="Canasta de magia: mueve con el dedo, el mouse o las flechas"></div>
+        <div class="juego-pausa" id="magiaPausa" role="dialog" aria-label="Juego en pausa" hidden>
+          <p class="juego-pausa-txt">Juego en pausa</p>
+          <button class="juego-continuar" id="magiaContinuar" type="button">Continuar</button>
+        </div>
+      </div>
+      <p class="juego-msg" id="magiaMsg" aria-live="polite">Pulsa «Empezar» y atrapa 15 magias sin quedarte sin vidas.</p>
+      <button class="juego-again" id="magiaOtra" type="button" hidden>Jugar de nuevo</button>
+    </div>
   </section>
 
   <!-- ===== CAPÍTULO 04 · SHINGEKI NO KYOJIN (LAS TRES MURALLAS) ===== -->
   <section class="sec saga saga--titan" id="s2" data-track="shingeki" aria-labelledby="t-s2">
     <img class="deco print deco--jean" src="assets/ddbo084-d243aedc-e893-49f8-95f2-5d03b426b629.png" alt="" aria-hidden="true" loading="lazy">
+    <img class="deco deco--sasha" src="assets/87018a8e6279f79e2162d2f7ba732529.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="deco deco--titan-gif" src="assets/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f776174747061642d6d656469612d736572766963652f53746f7279496d6167652f424a473465624d4c5852526f33513d3d2d3330302e313530653630306638313065643338663531313336313837303231342e676966.gif" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <p class="kicker">Capítulo 04 · Shingeki no Kyojin</p>
     <h2 id="t-s2">Las tres murallas</h2>
     <p class="lead">Tócalas una y otra vez hasta que caigan. Detrás hay algo para ti.</p>
@@ -151,6 +211,31 @@
       <img class="shot" src="assets/images (6).jpeg" alt="Shingeki no Kyojin: soldados en formación" loading="lazy">
       <img class="shot" src="assets/filters_quality(95)format(webp).webp" alt="Shingeki no Kyojin: rostro de Levi" loading="lazy">
       <img class="shot" src="assets/images (11).jpeg" alt="Shingeki no Kyojin: Mikasa en versión chibi" loading="lazy">
+    </div>
+
+    <!-- Minijuego: Maniobras (Shingeki no Kyojin) -->
+    <div class="juego juego--maniobras" id="juegoManiobras" data-juego="maniobras">
+      <div class="juego-head">
+        <div>
+          <h3 class="juego-title">Maniobras</h3>
+          <p class="juego-hint">Toca el punto naranja de cada gigante para lanzar el garfio (o pulsa Espacio con el tablero enfocado). Los gigantes son siluetas genéricas hechas con CSS.</p>
+        </div>
+        <button class="juego-start" id="maniobrasStart" type="button">Empezar</button>
+      </div>
+      <div class="juego-hud" aria-live="polite">
+        <span class="juego-stat">Tiempo <strong id="maniobrasTiempo">30</strong> s</span>
+        <span class="juego-stat">Derribados <strong id="maniobrasCuenta">0 / 12</strong></span>
+        <span class="juego-stat">Combo <strong id="maniobrasCombo">×1</strong></span>
+      </div>
+      <div class="juego-campo">
+        <div class="juego-stage maniobras-stage" id="maniobrasStage" tabindex="0" aria-label="Cielo entre murallas: toca los puntos débiles de los gigantes o pulsa Espacio"></div>
+        <div class="juego-pausa" id="maniobrasPausa" role="dialog" aria-label="Juego en pausa" hidden>
+          <p class="juego-pausa-txt">Juego en pausa</p>
+          <button class="juego-continuar" id="maniobrasContinuar" type="button">Continuar</button>
+        </div>
+      </div>
+      <p class="juego-msg" id="maniobrasMsg" aria-live="polite">Pulsa «Empezar» y derriba 12 gigantes en 30 segundos.</p>
+      <button class="juego-again" id="maniobrasOtra" type="button" hidden>Jugar de nuevo</button>
     </div>
   </section>
 
@@ -180,10 +265,38 @@
         <p class="mimo-msg" id="mimoMsg" aria-live="polite">Toca el botón y reparte mimos.</p>
       </div>
     </div>
+
+    <!-- Minijuego: Memorama kawaii (Chiikawa) -->
+    <div class="juego juego--memo juego--memo-chi" id="juegoMemoChi" data-juego="memoramaChiikawa">
+      <div class="juego-head">
+        <div>
+          <h3 class="juego-title">Memorama kawaii · Chiikawa</h3>
+          <p class="juego-hint">Encuentra las 8 parejas. Cada pareja que intentas cuenta como intento; supera tu récord de intentos y tiempo.</p>
+        </div>
+        <button class="juego-start" id="memoChiStart" type="button">Empezar</button>
+      </div>
+      <div class="juego-hud" aria-live="polite">
+        <span class="juego-stat">Tiempo <strong id="memoChiTiempo">0:00</strong></span>
+        <span class="juego-stat">Intentos <strong id="memoChiIntentos">0</strong></span>
+        <span class="juego-stat">Parejas <strong id="memoChiParejas">0 / 8</strong></span>
+        <span class="juego-stat">Récord <strong id="memoChiRecord">—</strong></span>
+      </div>
+      <div class="juego-campo">
+        <div class="juego-stage memo-stage" id="memoChiBoard" tabindex="0" aria-label="Tablero de memorama de Chiikawa"></div>
+        <div class="juego-pausa" id="memoChiPausa" role="dialog" aria-label="Juego en pausa" hidden>
+          <p class="juego-pausa-txt">Juego en pausa</p>
+          <button class="juego-continuar" id="memoChiContinuar" type="button">Continuar</button>
+        </div>
+      </div>
+      <p class="juego-msg" id="memoChiMsg" aria-live="polite">Pulsa «Empezar» y destapa las 8 parejas de Chiikawa y sus amigos.</p>
+      <button class="juego-again" id="memoChiOtra" type="button" hidden>Jugar de nuevo</button>
+    </div>
   </section>
 
   <!-- ===== CAPÍTULO 06 · RINCÓN KAWAII (HELLO KITTY) ===== -->
   <section class="sec saga saga--kitty" id="kawaii" data-track="final" aria-labelledby="t-kawaii">
+    <img class="deco deco--keroppi" src="assets/520956c2ed92d7cb9424347009defb69.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="deco deco--melody" src="assets/f3095256f162a8a15b969b75d204c0cb.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <p class="kicker">Capítulo 06 · Rincón kawaii</p>
     <h2 id="t-kawaii">Hello Kitty y su moño</h2>
     <p class="lead">Un poquito de dulzura para seguir con energía. Pulsa el botón y ponle su moño a la paleta.</p>
@@ -199,6 +312,32 @@
     <div class="kitty-actions">
       <button class="bow-btn" id="bowBtn" type="button" aria-pressed="false">Ponerle un moño 🎀</button>
       <p class="kitty-msg" id="kittyMsg" aria-live="polite">La paleta está esperando su toque kawaii.</p>
+    </div>
+
+    <!-- Minijuego: Memorama kawaii (Sanrio) -->
+    <div class="juego juego--memo juego--memo-san" id="juegoMemoSan" data-juego="memoramaSanrio">
+      <div class="juego-head">
+        <div>
+          <h3 class="juego-title">Memorama kawaii · Sanrio</h3>
+          <p class="juego-hint">Encuentra las 6 parejas. Cada pareja que intentas cuenta como intento; supera tu récord de intentos y tiempo.</p>
+        </div>
+        <button class="juego-start" id="memoSanStart" type="button">Empezar</button>
+      </div>
+      <div class="juego-hud" aria-live="polite">
+        <span class="juego-stat">Tiempo <strong id="memoSanTiempo">0:00</strong></span>
+        <span class="juego-stat">Intentos <strong id="memoSanIntentos">0</strong></span>
+        <span class="juego-stat">Parejas <strong id="memoSanParejas">0 / 6</strong></span>
+        <span class="juego-stat">Récord <strong id="memoSanRecord">—</strong></span>
+      </div>
+      <div class="juego-campo">
+        <div class="juego-stage memo-stage" id="memoSanBoard" tabindex="0" aria-label="Tablero de memorama de Sanrio"></div>
+        <div class="juego-pausa" id="memoSanPausa" role="dialog" aria-label="Juego en pausa" hidden>
+          <p class="juego-pausa-txt">Juego en pausa</p>
+          <button class="juego-continuar" id="memoSanContinuar" type="button">Continuar</button>
+        </div>
+      </div>
+      <p class="juego-msg" id="memoSanMsg" aria-live="polite">Pulsa «Empezar» y destapa las 6 parejas de Hello Kitty y sus amigos.</p>
+      <button class="juego-again" id="memoSanOtra" type="button" hidden>Jugar de nuevo</button>
     </div>
   </section>
 
@@ -240,32 +379,96 @@
     </div>
   </section>
 
-  <!-- ===== CAPÍTULO 09 · GALERÍA DE RECUERDOS (VA JUSTO ANTES DE LA CARTA) ===== -->
-  <section class="sec saga saga--gal" id="fotos" data-track="final" aria-labelledby="t-fotos">
-    <p class="kicker">Capítulo 09 · Recuerdos</p>
-    <h2 id="t-fotos">Nuestros recuerdos</h2>
-    <p class="lead">Toca una foto para verla grande.</p>
-    <div class="gal">
-      <img src="assets/images.jpeg" alt="Recuerdo 1" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (1).jpeg" alt="Recuerdo 2" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (2).jpeg" alt="Recuerdo 3" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (3).jpeg" alt="Recuerdo 4" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (4).jpeg" alt="Recuerdo 5" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (5).jpeg" alt="Recuerdo 6" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (6).jpeg" alt="Recuerdo 7" loading="lazy" tabindex="0" role="button">
-      <img src="assets/HEI7GFVY55CMLG4SANRP6WJIOE.jpg" alt="Recuerdo 8" loading="lazy" tabindex="0" role="button">
-      <img src="assets/filters_quality(95)format(webp).webp" alt="Recuerdo 9" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (7).jpeg" alt="Recuerdo 10" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (8).jpeg" alt="Recuerdo 11" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (9).jpeg" alt="Recuerdo 12" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (10).jpeg" alt="Recuerdo 13" loading="lazy" tabindex="0" role="button">
-      <img src="assets/images (11).jpeg" alt="Recuerdo 14" loading="lazy" tabindex="0" role="button">
+  <!-- ===== CAPÍTULO 09 · TUS CANCIONES FAVORITAS ===== -->
+  <section class="sec saga saga--music" id="canciones" data-track="final" aria-labelledby="t-canciones">
+    <p class="kicker" id="k-canciones">Capítulo 09 · Playlist</p>
+    <h2 id="t-canciones">Tus canciones favoritas, Hannita</h2>
+    <p class="lead" id="lead-canciones">Reuní aquí las canciones que te gustan para que suenen cuando tú quieras. Dale play, sube el volumen y cántalas sin pena: yo no me voy a quejar.</p>
+    <!-- Reproductor: music.js lo conecta con C.canciones y C.cancionesTexto -->
+    <div class="player" id="player">
+      <div class="player-now">
+        <div class="player-art" aria-hidden="true">
+          <span class="eq eq--5 player-eq" id="playerEq"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="player-info">
+          <p class="player-eyebrow">Sonando ahora</p>
+          <p class="player-title" id="playerTitle">Elige una canción de la lista</p>
+          <p class="player-note" id="playerNote" hidden></p>
+        </div>
+      </div>
+      <div class="player-seek-row">
+        <span class="player-time" id="playerCur">0:00</span>
+        <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la canción">
+        <span class="player-time" id="playerDur">0:00</span>
+      </div>
+      <div class="player-controls">
+        <button class="player-btn" id="playerPrev" type="button" aria-label="Canción anterior" title="Anterior">⏮</button>
+        <button class="player-btn player-play" id="playerPlay" type="button" aria-label="Reproducir" aria-pressed="false" title="Play / pausa">▶</button>
+        <button class="player-btn" id="playerNext" type="button" aria-label="Canción siguiente" title="Siguiente">⏭</button>
+        <label class="player-vol" title="Volumen"><span id="volIcon" aria-hidden="true">🔊</span><input id="playerVol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen"></label>
+      </div>
+      <p class="player-msg" id="playerMsg" aria-live="polite"></p>
     </div>
+    <h3 class="playlist-title">La lista completa</h3>
+    <!-- La lista de canciones se genera desde C.canciones -->
+    <ol class="playlist" id="playlist" aria-label="Canciones favoritas de Hanna"></ol>
+    <!-- Un solo audio para toda la playlist; preload="none" para no bajar los MP3 pesados hasta que haga falta -->
+    <audio id="playerAudio" preload="none"></audio>
   </section>
 
-  <!-- ===== CAPÍTULO 10 · CARTA FINAL (VA JUSTO DESPUÉS DE LA GALERÍA) ===== -->
+  <!-- ===== CAPÍTULO 10 · MISIONES E INSIGNIAS (VA ANTES DE LOS RECUERDOS) ===== -->
+  <section class="sec saga saga--misiones" id="misiones" data-track="final" aria-labelledby="t-misiones">
+    <p class="kicker" id="k-misiones">Capítulo 10 · Misiones</p>
+    <h2 id="t-misiones">Misiones e insignias</h2>
+    <p class="lead" id="lead-misiones">Cada minijuego que ganas te da una insignia. Reúne las cuatro y desbloquea una sorpresa final hecha con mucho cariño.</p>
+    <!-- Progreso: missions.js lo actualiza con las insignias guardadas en este navegador -->
+    <div class="misiones-progreso">
+      <p class="misiones-label"><span id="misionesLabel">Insignias conseguidas</span> <strong id="misionesCuenta" aria-live="polite">0 / 4</strong></p>
+      <div class="misiones-barra" id="misionesBar" role="progressbar" aria-label="Insignias conseguidas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i id="misionesFill"></i></div>
+    </div>
+    <!-- Tarjetas de insignia: se generan desde C.misiones.insignias (script.js) -->
+    <ul class="misiones-grid" id="misionesGrid" aria-label="Insignias por conseguir"></ul>
+    <!-- Panel bloqueado hasta reunir las 4 insignias -->
+    <div class="sorpresa-candado" id="sorpresaCandado">
+      <span class="sorpresa-candado-icono" id="sorpresaCandadoIcono" aria-hidden="true">🔒</span>
+      <div>
+        <p class="sorpresa-candado-titulo" id="sorpresaCandadoTitulo">Sorpresa final bloqueada</p>
+        <p class="sorpresa-candado-texto" id="sorpresaCandadoTexto">Completa las 4 misiones para descubrir lo que te espera.</p>
+      </div>
+    </div>
+    <!-- Sorpresa final: oculta hasta reunir las 4 insignias; la imagen se pide solo al desbloquear (lazy) -->
+    <div class="sorpresa" id="sorpresa" hidden>
+      <p class="sorpresa-eyebrow" id="sorpresaEyebrow">Sorpresa desbloqueada</p>
+      <div class="sorpresa-grid">
+        <figure class="sorpresa-figura" id="sorpresaFigura">
+          <span class="sorpresa-sticker-fallback" aria-hidden="true">✦</span>
+          <img id="sorpresaImg" loading="lazy" decoding="async" hidden alt="Senku y Ryusui celebrando juntos">
+          <span class="sorpresa-chispa sorpresa-chispa--1" aria-hidden="true">✦</span>
+          <span class="sorpresa-chispa sorpresa-chispa--2" aria-hidden="true">✧</span>
+          <span class="sorpresa-chispa sorpresa-chispa--3" aria-hidden="true">✦</span>
+        </figure>
+        <div class="sorpresa-texto">
+          <h3 id="sorpresaTitulo">¡Ciencia y amistad para siempre!</h3>
+          <p class="sorpresa-mensaje" id="sorpresaMsg">Lo lograste, Hannita: completaste las cuatro misiones. Si Senku pudo revivir a la humanidad con ciencia, tú puedes con todo lo que venga. Gracias por ser mi mejor amiga; aquí estaré siempre para celebrar tus logros y acompañarte en los días grises.</p>
+          <p class="sorpresa-pie" id="sorpresaPie">Con todo mi cariño, tu mejor amigo el pro hacker waza ✦</p>
+        </div>
+      </div>
+    </div>
+    <p class="solo-lectores" id="misionesAviso" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ===== CAPÍTULO 11 · NUESTROS RECUERDOS (VA JUSTO ANTES DE LA CARTA) ===== -->
+  <section class="sec saga saga--gal" id="fotos" data-track="final" aria-labelledby="t-fotos">
+    <p class="kicker" id="k-fotos">Capítulo 11 · Recuerdos</p>
+    <h2 id="t-fotos">Nuestros recuerdos</h2>
+    <p class="lead" id="lead-fotos">Toca una foto o un video para verlo grande.</p>
+    <!-- gallery.js llena esta galería con C.recuerdos (fotos, capturas y videos) -->
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <!-- ===== CAPÍTULO 12 · CARTA FINAL (VA JUSTO DESPUÉS DE LA GALERÍA) ===== -->
   <section class="sec" id="s4" data-track="final" aria-labelledby="t-s4">
-    <p class="kicker">Capítulo 10 · Para ti</p>
+    <p class="kicker">Capítulo 12 · Para ti</p>
     <h2 id="t-s4">Lo que quería decirte</h2>
     <div class="letter">
       <div id="text"></div>
@@ -283,9 +486,23 @@
   <p class="foot-small">Hecho con muchísimo cariño por tu mejor amigo, el pro hacker waza ✦</p>
 </footer>
 
-<!-- Foto ampliada a pantalla completa (oculta hasta que se toca una foto) -->
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada. Toca para cerrar." tabindex="-1" hidden>
-  <img id="zoomImg" alt="">
+<!-- Visor a pantalla completa de "Nuestros recuerdos" (oculto hasta que se toca una foto o video) -->
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Visor de recuerdos" tabindex="-1" hidden>
+  <div class="viewer-top">
+    <span class="viewer-count" id="viewerCount" aria-live="polite"></span>
+    <button class="viewer-btn viewer-close" id="viewerClose" type="button" aria-label="Cerrar visor" title="Cerrar (Esc)">✕</button>
+  </div>
+  <div class="viewer-main">
+    <button class="viewer-btn viewer-arrow viewer-prev" id="viewerPrev" type="button" aria-label="Recuerdo anterior" title="Anterior (←)">‹</button>
+    <div class="viewer-stage" id="viewerStage">
+      <img id="zoomImg" alt="">
+      <!-- Video del visor: nunca autoplay, solo se reproduce si ella toca play -->
+      <video id="viewerVideo" controls playsinline preload="metadata" hidden></video>
+    </div>
+    <button class="viewer-btn viewer-arrow viewer-next" id="viewerNext" type="button" aria-label="Recuerdo siguiente" title="Siguiente (→)">›</button>
+  </div>
+  <p class="viewer-cap" id="viewerCap"></p>
+  <p class="viewer-msg" id="viewerMsg" hidden></p>
 </div>
 
 <!-- Música: tres pistas. script.js cambia de una a otra según la sección -->
@@ -298,5 +515,9 @@
 <button id="mute" type="button" aria-label="Pausar música" title="Pausar música" hidden>♪</button>
 
 <script src="script.js"></script>
+<script src="gallery.js"></script>
+<script src="music.js"></script>
+<script src="games.js"></script>
+<script src="missions.js"></script>
 </body>
 </html>

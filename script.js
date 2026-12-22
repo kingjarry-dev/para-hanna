@@ -26,7 +26,191 @@ const C = {
     "Todos esos momentos fueron hermosos con tu compañía. Tus audios todos chistosos diciéndome cualquier pendejada... y aunque no hacemos llamadas seguidas, al menos siempre tengo con quién hablar."
   ],
   deseo: "Que nunca te falten motivos para sonreír, que la ciencia te acompañe y que sigamos siendo mejores amigos por muchos años más. ¡Te quiero, Hannita!",
-  firma: "Tu mejor amigo, el pro hacker waza ✦"
+  firma: "Tu mejor amigo, el pro hacker waza ✦",
+
+  // ===== NUEVO: "Tus canciones favoritas" (playlist de amistad) =====
+  // Títulos sacados del nombre de cada archivo. Edita título, archivo o nota;
+  // si quieres añadir otra canción, copia una línea y cambia los datos.
+  // Si dejas la nota vacía ("") no se muestra. Los duplicados de archivo no se repiten.
+  canciones: [
+    { titulo: "TV Girl – Blue Hair", archivo: "assets/YTSave.to_YouTube_Media_6qqzcqbDync_tv-girl-blue-hair-español_009_vbr.mp3", nota: "Para tararear sin que nadie juzgue." },
+    { titulo: "Coldplay – Sparks", archivo: "assets/YTSave.to_YouTube_Media_8PTbogYpjhQ_Coldplay-Sparks-Sub-Español-Lyric-Video_009_vbr.mp3", nota: "Suave, suave, para bajar las revoluciones." },
+    { titulo: "TV Girl – The Blonde", archivo: "assets/YTSave.to_YouTube_Media_SBWbv55oY1c_TV-Girl-The-Blonde-Sub-Español_011_vbr.mp3", nota: "Un clásico de la lista." },
+    { titulo: "TV Girl – Louise", archivo: "assets/YTSave.to_YouTube_Media_SVkcvTB3qec_louise-tv-girl-sub-español_009_vbr.mp3", nota: "Para pensar en voz alta." },
+    { titulo: "TV Girl – Loving Machine", archivo: "assets/YTSave.to_YouTube_Media_l900_KSYDQs_Tv-Girl-Loving-Machine-Sub-español_008_vbr.mp3", nota: "Ritmo para acompañar el trayecto." },
+    { titulo: "Jasiel Núñez, Ed Maverick – Linda Mujer", archivo: "assets/YTSave.to_YouTube_Media_6reeW0s5Wzo_Jasiel-Nuñez-Ed-Maverick-Linda-Mujer-Letra_009_vbr.mp3", nota: "Modo nostalgia activado." },
+    { titulo: "Los Del Limit – Amor Fugaz", archivo: "assets/YTSave.to_YouTube_Media_H7uUc-ivYuA_Los-Del-Limit-Amor-Fugaz-Letras-Lyrics_009_vbr.mp3", nota: "Para cantar fuerte (aunque sea en silencio)." },
+    { titulo: "B-E-R – The Night Begins to Shine", archivo: "assets/YTSave.to_YouTube_Media_PYRZKKZuq7Q_B-E-R-The-Night-Begins-To-Shine-Lyrics-Sub-Español_009_vbr.mp3", nota: "Energía para cualquier día gris." },
+    { titulo: "Mac DeMarco – My Kind of Woman", archivo: "assets/YTSave.to_YouTube_Media_VTSCfqHEVbQ_My-kind-of-woman-Mac-DeMarco-sub-español_009_vbr.mp3", nota: "Vibras tranquilas para bajar revoluciones." },
+    { titulo: "Coldplay – Yellow", archivo: "assets/YTSave.to_YouTube_Media_Vte_kf5CSSM_Coldplay-Yellow-Sub-Español-Lyrics_009_vbr.mp3", nota: "Otra para cantar a todo pulmón." },
+    { titulo: "Mi Banda El Mexicano – Feliz Feliz", archivo: "assets/YTSave.to_YouTube_Media_qgwF_3psxZY_Mi-Banda-El-Mexicano-Feliz-Feliz-Vídeo-con-Letra_009_vbr.mp3", nota: "Imposible quedarse quieto con esta." },
+    { titulo: "zombiwebz – I'm So Blue for You", archivo: "assets/YTSave.to_YouTube_Media_yRqUtvEePdM_Im-so-blue-for-You-zombiwebz-letra-español-lyrics_009_vbr.mp3", nota: "Para los días azules (que igual se pasan bien)." }
+  ],
+  cancionesTexto: {
+    kicker: "Capítulo 09 · Playlist",
+    titulo: "Tus canciones favoritas, Hannita",
+    lead: "Reuní aquí las canciones que te gustan para que suenen cuando tú quieras. Dale play, sube el volumen y cántalas sin pena: yo no me voy a quejar.",
+    eyebrow: "Sonando ahora",
+    vacio: "Elige una canción de la lista"
+  },
+
+  // ===== NUEVO: "Nuestros recuerdos" (galería + visor) =====
+  // Edita, quita o añade recuerdos aquí. tipo: "img" o "video". Si un archivo
+  // falta o no carga, la galería lo quita sola sin dejar icono roto ni huecos.
+  recuerdos: [
+    { tipo: "img", archivo: "assets/images.jpeg", pie: "Recuerdo 1 · Dr. Stone: Senku y Gen mirando las estrellas" },
+    { tipo: "img", archivo: "assets/images (1).jpeg", pie: "Recuerdo 2 · Dr. Stone: el grupo reunido" },
+    { tipo: "img", archivo: "assets/images (2).jpeg", pie: "Recuerdo 3 · My Little Pony: póster de la serie" },
+    { tipo: "img", archivo: "assets/images (3).jpeg", pie: "Recuerdo 4 · My Little Pony: las ponis reunidas" },
+    { tipo: "img", archivo: "assets/images (4).jpeg", pie: "Recuerdo 5 · Shingeki no Kyojin: Eren y Mikasa al atardecer" },
+    { tipo: "img", archivo: "assets/images (5).jpeg", pie: "Recuerdo 6 · Shingeki no Kyojin: Eren, Armin y Mikasa" },
+    { tipo: "img", archivo: "assets/images (6).jpeg", pie: "Recuerdo 7 · Shingeki no Kyojin: soldados en formación" },
+    { tipo: "img", archivo: "assets/HEI7GFVY55CMLG4SANRP6WJIOE.jpg", pie: "Recuerdo 8 · Dr. Stone: ilustración principal de la serie" },
+    { tipo: "img", archivo: "assets/filters_quality(95)format(webp).webp", pie: "Recuerdo 9 · Shingeki no Kyojin: rostro de Levi" },
+    { tipo: "img", archivo: "assets/images (7).jpeg", pie: "Recuerdo 10 · Dr. Stone: Senku haciendo el signo de la paz" },
+    { tipo: "img", archivo: "assets/images (8).jpeg", pie: "Recuerdo 11 · Chiikawa: Hachiware sonriendo" },
+    { tipo: "img", archivo: "assets/images (9).jpeg", pie: "Recuerdo 12 · Chiikawa entre flores" },
+    { tipo: "img", archivo: "assets/images (10).jpeg", pie: "Recuerdo 13 · Hello Kitty descansando" },
+    { tipo: "img", archivo: "assets/images (11).jpeg", pie: "Recuerdo 14 · Shingeki no Kyojin: Mikasa en versión chibi" },
+    { tipo: "img", archivo: "assets/957152103_4691905531070461_7656622454332823055_n.jpg", pie: "Recuerdo 15 · Sesión de juegos en la laptop" },
+    { tipo: "img", archivo: "assets/957613709_1499988862112002_3523678032849102223_n.jpg", pie: "Recuerdo 16 · Lobby de juego en la pantalla" },
+    { tipo: "img", archivo: "assets/957929591_1086125154490953_1634243719653444838_n.jpg", pie: "Recuerdo 17 · My Little Pony en la laptop" },
+    { tipo: "img", archivo: "assets/958277249_3896554890484782_8224219801869632204_n.jpg", pie: "Recuerdo 18 · Captura de chat para el recuerdo" },
+    { tipo: "img", archivo: "assets/958747680_2264748974443603_6378149712376844704_n.webp", pie: "Recuerdo 19 · Shingeki no Kyojin en la laptop" },
+    { tipo: "video", archivo: "assets/AQOc7Cg88pw6RPCokuit4FRyIFB8iUIrFNG1nMus5aSU7culEpYwiD19SbW_fXu6ykHgF-bWBIJAXJAk6MnBh9XdnA49L6bOppILs_0sNw.mp4", pie: "Video · Un momento de juego en la laptop" }
+  ],
+  recuerdosTexto: {
+    kicker: "Capítulo 11 · Recuerdos",
+    titulo: "Nuestros recuerdos",
+    lead: "Toca una foto o un video para verlo grande. Dentro puedes pasar con las flechas, deslizando el dedo o con ← →; se cierra con ✕ o Esc."
+  },
+
+  // ===== NUEVO: minijuegos por serie (Etapa 5) =====
+  // Duración, meta, textos y listas de imágenes son editables. Cada juego usa
+  // sus PNGs como sprites; si falta una imagen, se muestra un respaldo sin romperse.
+  juegos: {
+    revive: {
+      duracion: 40, meta: 12, toques: 3, ventanaCombo: 3000,
+      sprites: [
+        "assets/384ece3cda8655987ef7a664910dc9dc.thumb.webp",
+        "assets/d9N6Y7RcwfSZ4StGVIQXa_334UrZ1o2_fCDCVVTkFlM_500x.png.webp",
+        "assets/mvqr51une3ld1.png",
+        "assets/84bd2d7071d684ec3a588a0f84c87b3f.png"
+      ],
+      nombres: ["Senku", "Senku científico", "Ryusui", "Senku en piedra"],
+      titulo: "Revive a todos",
+      hint: "Toca cada estatua varias veces para romper la piedra y devolverle el color. Encadena revividas rápido para subir el combo.",
+      inicio: "Pulsa «Empezar» y revive 12 estatuas antes de que se acabe el tiempo.",
+      gana: "¡Humanidad revivida! Devolviste el color a todas las estatuas. La ciencia te aplaude.",
+      pierde: "Se acabó el tiempo y la piedra ganó esta vez. ¡La ciencia pide otro intento!",
+      pausa: "Juego en pausa", continuar: "Continuar", otra: "Jugar de nuevo", empezar: "Empezar"
+    },
+    maniobras: {
+      duracion: 30, meta: 12, ventanaCombo: 2600, gigantes: 2,
+      heroe: "assets/0f9132bd586edf7c95b7fc824829ca24.thumb.webp",
+      titulo: "Maniobras",
+      hint: "Toca el punto naranja de cada gigante para lanzar el garfio (o pulsa Espacio con el tablero enfocado). Los gigantes son siluetas genéricas hechas con CSS.",
+      inicio: "Pulsa «Empezar» y derriba 12 gigantes en 30 segundos.",
+      gana: "¡Maniobras de escándalo! 12 gigantes derribados y la humanidad a salvo.",
+      pierde: "Los gigantes aguantaron esta vez... ¡Ajusta el equipo y vuelve a intentarlo!",
+      pausa: "Juego en pausa", continuar: "Continuar", otra: "Jugar de nuevo", empezar: "Empezar"
+    },
+    magia: {
+      duracion: 40, meta: 15, vidas: 3, ventanaCombo: 2500,
+      sprite: "assets/images (22).jpeg",
+      titulo: "Atrapa la magia",
+      hint: "Arrastra el dedo o el mouse para mover la canasta (o usa ← →). Atrapa estrellas, corazones y cupcakes; esquiva las nubes de tormenta.",
+      inicio: "Pulsa «Empezar» y atrapa 15 magias sin quedarte sin vidas.",
+      gana: "¡Magia a montones! 15 destellos atrapados y una amistad que brilla en arcoíris.",
+      pierde: "La tormenta se llevó la magia por ahora... ¡Respira y lanza otro hechizo!",
+      pausa: "Juego en pausa", continuar: "Continuar", otra: "Jugar de nuevo", empezar: "Empezar"
+    },
+    memoramaChiikawa: {
+      id: "memoChi", mision: "memorama", nombre: "Chiikawa", columnas: 4, claveRecord: "hanna_memorama_chiikawa_v1",
+      parejas: [
+        { archivo: "assets/images (8).jpeg", nombre: "Hachiware sonriendo" },
+        { archivo: "assets/images (9).jpeg", nombre: "Chiikawa entre flores" },
+        { archivo: "assets/32-1.png", nombre: "Chiikawa con destellos" },
+        { archivo: "assets/Chiikawa.webp", nombre: "Chiikawa" },
+        { archivo: "assets/tumblr_136e6a239bac2739768f0067f7c3df4b_5344d85d_1280.png", nombre: "Hachiware con vaso" },
+        { archivo: "assets/images (1).png", nombre: "Trío Chiikawa" },
+        { archivo: "assets/images (2).png", nombre: "Carita Chiikawa" },
+        { archivo: "assets/ccfafa210fd70d0dc28f322c9d8f296c.png", nombre: "Chiikawa saltarín" }
+      ],
+      titulo: "Memorama kawaii · Chiikawa",
+      hint: "Encuentra las 8 parejas. Cada pareja que intentas cuenta como intento; supera tu récord de intentos y tiempo.",
+      inicio: "Pulsa «Empezar» y destapa las 8 parejas de Chiikawa y sus amigos.",
+      gana: "¡Memorama completado! Encontraste todas las parejas de Chiikawa.",
+      pausa: "Juego en pausa", continuar: "Continuar", otra: "Jugar de nuevo", empezar: "Empezar"
+    },
+    memoramaSanrio: {
+      id: "memoSanrio", mision: "memorama", nombre: "Sanrio", columnas: 4, claveRecord: "hanna_memorama_sanrio_v1",
+      parejas: [
+        { archivo: "assets/520956c2ed92d7cb9424347009defb69.png", nombre: "Keroppi" },
+        { archivo: "assets/f3095256f162a8a15b969b75d204c0cb.png", nombre: "My Melody" },
+        { archivo: "assets/images (26).jpeg", nombre: "Kuromi" },
+        { archivo: "assets/images (27).jpeg", nombre: "Grupo Sanrio" },
+        { archivo: "assets/images (10).jpeg", nombre: "Hello Kitty descansando" },
+        { archivo: "assets/images.png", nombre: "Paleta de Hello Kitty" }
+      ],
+      titulo: "Memorama kawaii · Sanrio",
+      hint: "Encuentra las 6 parejas. Cada pareja que intentas cuenta como intento; supera tu récord de intentos y tiempo.",
+      inicio: "Pulsa «Empezar» y destapa las 6 parejas de Hello Kitty y sus amigos.",
+      gana: "¡Memorama completado! Encontraste todas las parejas de Sanrio.",
+      pausa: "Juego en pausa", continuar: "Continuar", otra: "Jugar de nuevo", empezar: "Empezar"
+    }
+  },
+
+  // ===== NUEVO: misiones, insignias y sorpresa final (Etapa 6) =====
+  // Cada minijuego ganado desbloquea una insignia y se guarda en este navegador.
+  // Al reunir las 4 insignias se revela la sorpresa final (texto + sticker).
+  // Si falta el PNG del sticker se muestra una estrella como respaldo.
+  misiones: {
+    claveStorage: "hanna_misiones_v1",
+    textos: {
+      kicker: "Capítulo 10 · Misiones",
+      titulo: "Misiones e insignias",
+      lead: "Cada minijuego que ganas te da una insignia. Reúne las cuatro y desbloquea una sorpresa final hecha con mucho cariño.",
+      progreso: "Insignias conseguidas",
+      pendiente: "Pendiente",
+      ganada: "¡Conseguida!",
+      bloqueadaTitulo: "Sorpresa final bloqueada",
+      bloqueadaTexto: "Completa las 4 misiones para descubrir lo que te espera.",
+      bloqueadaIcono: "🔒",
+      desbloqueada: "¡Sorpresa desbloqueada!",
+      nueva: "¡Nueva insignia!"
+    },
+    insignias: [
+      {
+        id: "revive", icono: "🗿", nombre: "Ciencia en marcha", serie: "Dr. Stone",
+        descripcion: "Revive a todos: devolviste el color a la humanidad con pura ciencia.",
+        enlace: "#juegoRevive", enlaceTexto: "Ir a Revive a todos"
+      },
+      {
+        id: "maniobras", icono: "⚔️", nombre: "Alas de la libertad", serie: "Shingeki no Kyojin",
+        descripcion: "Maniobras: derribaste a los gigantes y protegiste las murallas.",
+        enlace: "#juegoManiobras", enlaceTexto: "Ir a Maniobras"
+      },
+      {
+        id: "magia", icono: "✨", nombre: "Hechizo de amistad", serie: "My Little Pony",
+        descripcion: "Atrapa la magia: llenaste la canasta de destellos y corazones.",
+        enlace: "#juegoMagia", enlaceTexto: "Ir a Atrapa la magia"
+      },
+      {
+        id: "memorama", icono: "🃏", nombre: "Memoria kawaii", serie: "Chiikawa · Sanrio",
+        descripcion: "Memorama: encontraste todas las parejas, ya sea con Chiikawa o con Sanrio.",
+        enlace: "#juegoMemoChi", enlaceTexto: "Ir al Memorama"
+      }
+    ]
+  },
+  sorpresa: {
+    eyebrow: "Sorpresa desbloqueada",
+    titulo: "¡Ciencia y amistad para siempre!",
+    mensaje: "Lo lograste, Hannita: completaste las cuatro misiones. Si Senku pudo revivir a la humanidad con ciencia, tú puedes con todo lo que venga. Gracias por ser mi mejor amiga; aquí estaré siempre para celebrar tus logros y acompañarte en los días grises.",
+    sticker: "assets/deh7nvf-12d14acc-0c3e-47e4-b9b3-e7e06eaa292d.png",
+    stickerAlt: "Senku y Ryusui celebrando juntos",
+    pie: "Con todo mi cariño, tu mejor amigo el pro hacker waza ✦"
+  }
 };
 // ======================
 
@@ -127,7 +311,7 @@ const C = {
     final: { audio: $("#bgm-final"), nombre: "Akane (Boku no Kokoro)" }
   };
   var mute = $("#mute");
-  var currentTrack = null, musicOn = false, started = false;
+  var currentTrack = null, musicOn = false, started = false, favSonando = false;
   Object.keys(TRACKS).forEach(function (k) {
     TRACKS[k].audio.volume = 0.4;
     // Si el archivo de audio falla, se refleja como pausado sin romper la página
@@ -135,29 +319,42 @@ const C = {
       if (currentTrack === k) failMusic();
     });
   });
+  // La música de fondo solo suena si está activada y no hay una canción favorita sonando
+  function fondoPuedeSonar() { return started && musicOn && !favSonando; }
+  function pausarTrackActual() {
+    if (currentTrack && TRACKS[currentTrack]) TRACKS[currentTrack].audio.pause();
+  }
   function reflectMusic() {
     mute.hidden = !started;
-    mute.classList.toggle("off", started && !musicOn);
-    mute.classList.toggle("playing", started && musicOn);
+    var activo = fondoPuedeSonar();
+    mute.classList.toggle("off", started && !activo);
+    mute.classList.toggle("playing", activo);
     var name = currentTrack ? TRACKS[currentTrack].nombre : "";
-    var accion = musicOn ? "Pausar música" : "Reanudar música";
+    var accion;
+    if (favSonando) accion = musicOn ? "Música de fondo en pausa mientras suena tu canción" : "Activar música de fondo (sonará al terminar tu canción)";
+    else accion = musicOn ? "Pausar música" : "Reanudar música";
     mute.setAttribute("aria-label", accion);
     mute.title = accion + (name ? " · " + name : "");
     $$("[data-track-btn]").forEach(function (b) {
       var on = b.getAttribute("data-track-btn") === currentTrack;
       b.classList.toggle("on", on);
-      b.classList.toggle("playing", on && started && musicOn);
+      b.classList.toggle("playing", on && activo);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
   function failMusic() { musicOn = false; reflectMusic(); }
   function playAudio(key) {
+    if (!fondoPuedeSonar()) return;
     var t = TRACKS[key];
     if (!t) return;
     try {
       // play() devuelve una promesa: si falta el archivo o el navegador lo bloquea, se ignora
       var p = t.audio.play();
-      if (p && p.catch) p.catch(function () { if (currentTrack === key) failMusic(); });
+      if (p && p.catch) p.catch(function (err) {
+        // AbortError es normal si pausamos o cambiamos de pista antes de que arranque
+        if (err && (err.name === "AbortError" || /aborted|interrupted/i.test(err.message || ""))) return;
+        if (currentTrack === key) failMusic();
+      });
     } catch (e) { failMusic(); }
   }
   // Cambia de pista. Si ya es la misma, NO reinicia: solo reanuda si estaba pausada.
@@ -166,29 +363,45 @@ const C = {
     if (currentTrack === key) {
       if (forcePlay) musicOn = true;
       reflectMusic();
-      if (musicOn && TRACKS[key].audio.paused) playAudio(key);
+      if (fondoPuedeSonar() && TRACKS[key].audio.paused) playAudio(key);
       return;
     }
-    if (currentTrack && TRACKS[currentTrack]) TRACKS[currentTrack].audio.pause();
+    pausarTrackActual();
     currentTrack = key;
     if (forcePlay) musicOn = true;
     reflectMusic();
-    if (musicOn) playAudio(key);
+    if (fondoPuedeSonar()) playAudio(key);
   }
-  // Botón flotante ♪: pausa o reanuda la pista actual
+  // Botón flotante ♪: pausa o reanuda SOLO la música de fondo
   mute.addEventListener("click", function () {
     if (!started) return;
     if (musicOn) {
       musicOn = false;
-      if (currentTrack) TRACKS[currentTrack].audio.pause();
-      reflectMusic();
+      pausarTrackActual();
     } else {
       musicOn = true;
       if (!currentTrack) currentTrack = "drstone";
-      reflectMusic();
-      if (TRACKS[currentTrack].audio.paused) playAudio(currentTrack);
     }
+    reflectMusic();
+    if (fondoPuedeSonar() && currentTrack && TRACKS[currentTrack].audio.paused) playAudio(currentTrack);
   });
+  // Puente para music.js: las canciones favoritas pausan el fondo y lo reanudan al terminar
+  window.musicaFondo = {
+    suspender: function () {
+      if (favSonando) return;
+      favSonando = true;
+      pausarTrackActual();
+      reflectMusic();
+    },
+    reanudar: function () {
+      if (!favSonando) return;
+      favSonando = false;
+      reflectMusic();
+      if (!currentTrack) currentTrack = "drstone";
+      if (fondoPuedeSonar() && TRACKS[currentTrack].audio.paused) playAudio(currentTrack);
+    },
+    enPausaPorCancion: function () { return favSonando; }
+  };
   // Chips de música de cada sección: eligen (o reanudan) esa pista
   $$("[data-track-btn]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -514,34 +727,7 @@ const C = {
     }
   });
 
-  // ----- Galería: abrir la foto en grande y cerrarla al tocar -----
-  var zoom = $("#zoom"), zoomImg = $("#zoomImg"), lastPhoto = null;
-  function openPhoto(img) {
-    lastPhoto = img;
-    zoomImg.src = img.currentSrc || img.src;
-    zoomImg.alt = img.alt;
-    zoom.hidden = false;
-    document.body.classList.add("lock");
-    zoom.focus(); // para que Escape y los lectores de pantalla funcionen
-  }
-  function closePhoto() {
-    if (zoom.hidden) return;
-    zoom.hidden = true;
-    document.body.classList.remove("lock");
-    if (lastPhoto && document.body.contains(lastPhoto)) lastPhoto.focus();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll(".gal img"), function (img) {
-    // Si una foto no existe, se quita para no dejar un icono roto
-    function dropBroken() { img.remove(); }
-    if (img.complete && img.naturalWidth === 0) { dropBroken(); return; }
-    img.addEventListener("error", dropBroken);
-    img.addEventListener("click", function () { openPhoto(img); });
-    img.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPhoto(img); }
-    });
-  });
-  zoom.addEventListener("click", closePhoto);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePhoto(); });
+  // ----- Galería "Nuestros recuerdos": ahora vive en gallery.js -----
 
   // ----- Adornos: las secciones aparecen suavemente al hacer scroll -----
   if (!reduce && "IntersectionObserver" in window) {
