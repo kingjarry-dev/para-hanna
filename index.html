@@ -4,92 +4,297 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Experimento: revivir una amistad</title>
-<meta name="claude:search" content="Página interactiva para una mejor amiga con temática de anime: un título petrificado que revive con un frasco, tabla periódica de la amistad con cartas que se voltean, tres murallas que se rompen al tocarlas, un medidor de cariño que llega a diez mil millones por ciento y una carta final. Inspirada en Dr. Stone y Shingeki no Kyojin, en tonos verde laboratorio y piedra.">
+<meta name="description" content="Página interactiva para Hanna: un título petrificado que revive, tabla periódica, laboratorio, hechizo pastel, tres murallas, Chiikawa, rincón kawaii, medidor de cariño, pastel de cumpleaños, galería de recuerdos y carta final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Fondo aurora y capa de partículas (decorativas) -->
+<div id="aurora" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true"></div>
 
-<header class="hero">
-  <h1 id="title" class="stone"></h1>
-  <p id="sub">Alguien lleva demasiado tiempo hecho piedra. La ciencia dice que hay una solución.</p>
-  <button class="flask" id="revive" type="button">Aplicar líquido de revivir</button>
-  <div class="days" id="days"></div>
-</header>
-
-<section class="sec" id="s1">
-  <h2>La tabla periódica de nuestra amistad</h2>
-  <p>Cada elemento es un motivo. Toca para descubrirlo.</p>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section class="sec" id="s2">
-  <h2>Las tres murallas</h2>
-  <p>Tócalas una y otra vez hasta que caigan. Detrás hay algo para ti.</p>
-  <div id="walls"></div>
-  <div class="fin" id="fin">Ninguna muralla sirve contra esta amistad.</div>
-</section>
-
-<section class="sec gauge" id="s3">
-  <h2>¿Cuánto te quiero?</h2>
-  <p>Mantén presionado el botón y mide tú misma.</p>
-  <div class="big" id="val">0%</div>
-  <div class="bar" id="bar"><i id="fill"></i></div>
-  <button class="hold" id="hold" type="button">Mantén presionado</button>
-  <div class="done" id="done"></div>
-</section>
-
-<!-- Mini-juego pastel inspirado en My Little Pony (sin personajes ni logos) -->
-<section class="sec" id="s5">
-  <h2>El hechizo de la amistad</h2>
-  <p>Magia pastel como en My Little Pony: toca las 8 chispas para llenar el frasco de la amistad.</p>
-  <div class="magic">
-    <div class="magic-top">
-      <span class="magic-score" id="magicScore" aria-live="polite">0 / 8 chispas</span>
-      <button class="magic-btn" id="magicStart" type="button">Lanzar hechizo</button>
-    </div>
-    <div class="stage" id="stage">
-      <p class="magic-hint">Toca «Lanzar hechizo» y atrapa las 8 chispas.</p>
+<!-- Barra superior: índice de capítulos desplazable + barra de progreso de lectura -->
+<nav class="topbar" id="topbar" aria-label="Capítulos">
+  <div class="topbar-inner">
+    <span class="brand" aria-hidden="true">✦ Hannita</span>
+    <div class="chapters">
+      <a href="#inicio">Inicio</a>
+      <a href="#s1">01 Tabla</a>
+      <a href="#dr-stone">02 Dr. Stone</a>
+      <a href="#mlp">03 My Little Pony</a>
+      <a href="#s2">04 Shingeki</a>
+      <a href="#chiikawa">05 Chiikawa</a>
+      <a href="#kawaii">06 Kawaii</a>
+      <a href="#s3">07 Medidor</a>
+      <a href="#cumple">08 Cumpleaños</a>
+      <a href="#fotos">09 Recuerdos</a>
+      <a href="#s4">10 Carta</a>
     </div>
   </div>
-</section>
+  <div class="topbar-progress" aria-hidden="true"><i id="progress"></i></div>
+</nav>
 
-<!-- Galería de fotos: los nombres son los archivos reales de assets/ -->
-<section class="sec" id="fotos">
-  <h2>Nuestros recuerdos</h2>
-  <p>Toca una foto para verla grande.</p>
-  <div class="gal">
-    <img src="assets/images.jpeg" alt="Recuerdo 1" loading="lazy" tabindex="0" role="button">
-    <img src="assets/images (1).jpeg" alt="Recuerdo 2" loading="lazy" tabindex="0" role="button">
-    <img src="assets/images (2).jpeg" alt="Recuerdo 3" loading="lazy" tabindex="0" role="button">
-    <img src="assets/images (3).jpeg" alt="Recuerdo 4" loading="lazy" tabindex="0" role="button">
-    <img src="assets/images (4).jpeg" alt="Recuerdo 5" loading="lazy" tabindex="0" role="button">
-    <img src="assets/images (5).jpeg" alt="Recuerdo 6" loading="lazy" tabindex="0" role="button">
-    <img src="assets/images (6).jpeg" alt="Recuerdo 7" loading="lazy" tabindex="0" role="button">
-    <img src="assets/HEI7GFVY55CMLG4SANRP6WJIOE.jpg" alt="Recuerdo 8" loading="lazy" tabindex="0" role="button">
-    <img src="assets/filters_quality(95)format(webp).webp" alt="Recuerdo 9" loading="lazy" tabindex="0" role="button">
+<main>
+  <!-- ===== PORTADA ===== -->
+  <header class="hero" id="inicio">
+    <!-- Adornos flotantes con PNG transparentes de assets/ (si falta alguno, script.js lo oculta) -->
+    <img class="hero-deco hero-deco--senku" src="assets/84bd2d7071d684ec3a588a0f84c87b3f.png" alt="" aria-hidden="true">
+    <img class="hero-deco hero-deco--chiikawa" src="assets/ccfafa210fd70d0dc28f322c9d8f296c.png" alt="" aria-hidden="true">
+    <img class="hero-deco hero-deco--poms" src="assets/chiikawa-usagi-hachiware-pom-poms-pack.png" alt="" aria-hidden="true">
+    <p class="eyebrow">Un regalo hecho a mano (y con ciencia) para mi mejor amiga</p>
+    <h1 id="title" class="stone"></h1>
+    <p id="sub">Alguien lleva demasiado tiempo hecho piedra. La ciencia dice que hay una solución.</p>
+    <!-- Insignia de cumpleaños: script.js la actualiza según la fecha (28 de diciembre) -->
+    <p class="bday-badge" id="cumpleBadge">🎂 Próximamente: el cumpleaños de Hannita</p>
+    <button class="flask" id="revive" type="button">Aplicar líquido de revivir</button>
+    <div class="days" id="days"></div>
+  </header>
+
+  <!-- ===== CINTA DECORATIVA ===== -->
+  <div class="ribbon" aria-label="Hannita, banana gordis, mejor amiga">
+    <div class="ribbon-track">
+      <div class="ribbon-group">
+        <span>HANNITA</span><span>BANANA GORDIS</span><span>MEJOR AMIGA</span><span>PRO HACKER WAZA</span><span>28 DE DICIEMBRE</span><span>CIENCIA Y CARIÑO</span>
+      </div>
+      <div class="ribbon-group" aria-hidden="true">
+        <span>HANNITA</span><span>BANANA GORDIS</span><span>MEJOR AMIGA</span><span>PRO HACKER WAZA</span><span>28 DE DICIEMBRE</span><span>CIENCIA Y CARIÑO</span>
+      </div>
+    </div>
   </div>
-</section>
 
-<section class="sec" id="s4">
-  <div class="letter">
-    <div id="text"></div>
-    <p class="sign" id="sign"></p>
-  </div>
-</section>
+  <!-- ===== CAPÍTULO 01 · TABLA PERIÓDICA ===== -->
+  <section class="sec saga saga--stone" id="s1" data-track="drstone" aria-labelledby="t-s1">
+    <p class="kicker">Capítulo 01 · Ciencia</p>
+    <h2 id="t-s1">La tabla periódica de nuestra amistad</h2>
+    <p class="lead">Cada elemento es un motivo. Toca para descubrirlo.</p>
+    <!-- Chip de música: al pulsarlo suena el opening de Dr. Stone (también suena solo al llegar aquí) -->
+    <div class="track-row">
+      <button class="track-chip" type="button" data-track-btn="drstone" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> ♫ Opening de Dr. Stone</button>
+      <span class="track-note">Suena desde este capítulo</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-<footer>Fin del experimento. Resultado: amistad confirmada.</footer>
+  <!-- ===== CAPÍTULO 02 · DR. STONE ===== -->
+  <section class="sec saga saga--stone" id="dr-stone" data-track="drstone" aria-labelledby="t-dr-stone">
+    <img class="deco deco--senku" src="assets/84bd2d7071d684ec3a588a0f84c87b3f.png" alt="" aria-hidden="true" loading="lazy">
+    <p class="kicker">Capítulo 02 · Dr. Stone</p>
+    <h2 id="t-dr-stone">El Reino de la Ciencia</h2>
+    <p class="lead">Senku no se rinde nunca, y tú tampoco. Aquí van algunos recuerdos de cuando reconstruíamos el mundo contigo.</p>
+    <!-- Collage de fotos de Dr. Stone (no son parte de la galería; si una falta, se oculta sola) -->
+    <div class="collage collage--stone">
+      <img class="shot" src="assets/images.jpeg" alt="Dr. Stone: Senku y Gen mirando las estrellas" loading="lazy">
+      <img class="shot" src="assets/HEI7GFVY55CMLG4SANRP6WJIOE.jpg" alt="Dr. Stone: ilustración principal de la serie" loading="lazy">
+      <img class="shot" src="assets/images (1).jpeg" alt="Dr. Stone: el grupo reunido" loading="lazy">
+      <img class="shot" src="assets/images (7).jpeg" alt="Dr. Stone: Senku haciendo el signo de la paz" loading="lazy">
+    </div>
+    <!-- Mini interacción: laboratorio de Senku (3 pasos en orden) -->
+    <div class="lab" id="lab">
+      <div class="lab-flask" id="labFlask" aria-hidden="true">
+        <span class="lab-neck"></span>
+        <span class="lab-body">
+          <i class="lab-liquid" id="labLiquid"></i>
+          <i class="lab-bub lb1"></i><i class="lab-bub lb2"></i><i class="lab-bub lb3"></i>
+        </span>
+      </div>
+      <div class="lab-controls">
+        <p class="lab-title">El laboratorio de Senku</p>
+        <p class="lab-msg" id="labMsg" aria-live="polite">Elige el paso 1 para empezar el experimento.</p>
+        <div class="lab-steps">
+          <button class="lab-step" type="button">1 · Agua de manantial</button>
+          <button class="lab-step" type="button">2 · Polvo de piedra</button>
+          <button class="lab-step" type="button">3 · Chispa de ciencia</button>
+        </div>
+        <button class="lab-reset" id="labReset" type="button" hidden>Reiniciar experimento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 03 · MY LITTLE PONY (MINI-JUEGO PASTEL) ===== -->
+  <section class="sec saga saga--magic" id="mlp" data-track="drstone" aria-labelledby="t-mlp">
+    <p class="kicker">Capítulo 03 · My Little Pony</p>
+    <h2 id="t-mlp">El hechizo de la amistad</h2>
+    <p class="lead">Magia pastel como en My Little Pony: toca las 8 chispas para llenar el frasco de la amistad.</p>
+    <div class="collage collage--two collage--pastel">
+      <img class="shot" src="assets/images (2).jpeg" alt="My Little Pony: póster de la serie" loading="lazy">
+      <img class="shot" src="assets/images (3).jpeg" alt="My Little Pony: las ponis reunidas" loading="lazy">
+    </div>
+    <div class="magic">
+      <div class="magic-top">
+        <span class="magic-score" id="magicScore" aria-live="polite">0 / 8 chispas</span>
+        <button class="magic-btn" id="magicStart" type="button">Lanzar hechizo</button>
+      </div>
+      <div class="stage" id="stage">
+        <p class="magic-hint">Toca «Lanzar hechizo» y atrapa las 8 chispas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 04 · SHINGEKI NO KYOJIN (LAS TRES MURALLAS) ===== -->
+  <section class="sec saga saga--titan" id="s2" data-track="shingeki" aria-labelledby="t-s2">
+    <img class="deco print deco--jean" src="assets/ddbo084-d243aedc-e893-49f8-95f2-5d03b426b629.png" alt="" aria-hidden="true" loading="lazy">
+    <p class="kicker">Capítulo 04 · Shingeki no Kyojin</p>
+    <h2 id="t-s2">Las tres murallas</h2>
+    <p class="lead">Tócalas una y otra vez hasta que caigan. Detrás hay algo para ti.</p>
+    <!-- Chip de música: Red Swan suena en este capítulo -->
+    <div class="track-row">
+      <button class="track-chip" type="button" data-track-btn="shingeki" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> ♫ Red Swan</button>
+      <span class="track-note">Tema de Shingeki no Kyojin</span>
+    </div>
+    <div id="walls"></div>
+    <div class="fin" id="fin">Ninguna muralla sirve contra esta amistad.</div>
+    <div class="collage collage--titan">
+      <img class="shot" src="assets/images (4).jpeg" alt="Shingeki no Kyojin: Eren y Mikasa al atardecer" loading="lazy">
+      <img class="shot" src="assets/images (5).jpeg" alt="Shingeki no Kyojin: Eren, Armin y Mikasa" loading="lazy">
+      <img class="shot" src="assets/images (6).jpeg" alt="Shingeki no Kyojin: soldados en formación" loading="lazy">
+      <img class="shot" src="assets/filters_quality(95)format(webp).webp" alt="Shingeki no Kyojin: rostro de Levi" loading="lazy">
+      <img class="shot" src="assets/images (11).jpeg" alt="Shingeki no Kyojin: Mikasa en versión chibi" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 05 · CHIIKAWA ===== -->
+  <section class="sec saga saga--soft" id="chiikawa" data-track="final" aria-labelledby="t-chiikawa">
+    <!-- Tres PNG transparentes de Chiikawa como adornos flotantes -->
+    <img class="deco deco--chi-main" src="assets/ccfafa210fd70d0dc28f322c9d8f296c.png" alt="" aria-hidden="true" loading="lazy">
+    <img class="deco deco--chi-poms" src="assets/chiikawa-usagi-hachiware-pom-poms-pack.png" alt="" aria-hidden="true" loading="lazy">
+    <img class="deco deco--chi-trio" src="assets/Site-community-image.webp" alt="" aria-hidden="true" loading="lazy">
+    <p class="kicker">Capítulo 05 · Chiikawa</p>
+    <h2 id="t-chiikawa">Un rinconcito Chiikawa</h2>
+    <p class="lead">Porque a veces lo único que hace falta es un mimo pequeño y suave. Desde aquí, y hasta el final de la página, suena Akane.</p>
+    <!-- Chip de música: Akane (Boku no Kokoro) para todo el último tramo -->
+    <div class="track-row">
+      <button class="track-chip" type="button" data-track-btn="final" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> ♫ Akane · Boku no Kokoro</button>
+      <span class="track-note">Para todo el último tramo</span>
+    </div>
+    <div class="chi-grid">
+      <div class="collage collage--two collage--soft">
+        <img class="shot" src="assets/images (8).jpeg" alt="Chiikawa: Hachiware sonriendo" loading="lazy">
+        <img class="shot" src="assets/images (9).jpeg" alt="Chiikawa entre flores" loading="lazy">
+      </div>
+      <!-- Mini interacción: contador de mimos -->
+      <div class="mimo" id="mimo">
+        <p class="mimo-count">Mimos recibidos: <strong id="mimoNum">0</strong></p>
+        <button class="mimo-btn" id="mimoBtn" type="button">Darle un mimo ✨</button>
+        <p class="mimo-msg" id="mimoMsg" aria-live="polite">Toca el botón y reparte mimos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 06 · RINCÓN KAWAII (HELLO KITTY) ===== -->
+  <section class="sec saga saga--kitty" id="kawaii" data-track="final" aria-labelledby="t-kawaii">
+    <p class="kicker">Capítulo 06 · Rincón kawaii</p>
+    <h2 id="t-kawaii">Hello Kitty y su moño</h2>
+    <p class="lead">Un poquito de dulzura para seguir con energía. Pulsa el botón y ponle su moño a la paleta.</p>
+    <div class="kitty" id="kitty">
+      <div class="kitty-card kitty-palette">
+        <span class="kitty-bow" aria-hidden="true"><i></i></span>
+        <img class="kitty-img" src="assets/images.png" alt="Paleta de colores con la carita de Hello Kitty" loading="lazy">
+      </div>
+      <div class="kitty-card">
+        <img class="kitty-img kitty-photo" src="assets/images (10).jpeg" alt="Hello Kitty acostada descansando" loading="lazy">
+      </div>
+    </div>
+    <div class="kitty-actions">
+      <button class="bow-btn" id="bowBtn" type="button" aria-pressed="false">Ponerle un moño 🎀</button>
+      <p class="kitty-msg" id="kittyMsg" aria-live="polite">La paleta está esperando su toque kawaii.</p>
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 07 · MEDIDOR DE CARIÑO ===== -->
+  <section class="sec saga gauge saga--stone" id="s3" data-track="final" aria-labelledby="t-s3">
+    <p class="kicker">Capítulo 07 · Medidor</p>
+    <h2 id="t-s3">¿Cuánto te quiero?</h2>
+    <p class="lead">Mantén presionado el botón y mide tú misma.</p>
+    <div class="big" id="val">0%</div>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <button class="hold" id="hold" type="button">Mantén presionado</button>
+    <div class="done" id="done"></div>
+  </section>
+
+  <!-- ===== CAPÍTULO 08 · CUMPLEAÑOS (28 DE DICIEMBRE) ===== -->
+  <section class="sec saga saga--bday" id="cumple" data-track="final" aria-labelledby="cumpleTitle">
+    <p class="kicker">Capítulo 08 · 28 de diciembre</p>
+    <h2 id="cumpleTitle">Ya casi es tu cumpleaños, Hannita 🎂</h2>
+    <p class="lead" id="cumpleLead">Preparé el pastel y las velas. Enciéndelas y pide un deseo.</p>
+    <div class="cake-stage">
+      <div class="cake" id="cake" aria-hidden="true">
+        <div class="candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="tier tier--top"></div>
+        <div class="tier tier--mid"></div>
+        <div class="tier tier--bot"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+    <button class="blow" id="blow" type="button" aria-pressed="false">Soplar las velas 🎂</button>
+    <div class="wish" id="wish" aria-live="polite">
+      <span class="wish-title">Deseo pedido ✨</span>
+      <p id="wishText"></p>
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 09 · GALERÍA DE RECUERDOS (VA JUSTO ANTES DE LA CARTA) ===== -->
+  <section class="sec saga saga--gal" id="fotos" data-track="final" aria-labelledby="t-fotos">
+    <p class="kicker">Capítulo 09 · Recuerdos</p>
+    <h2 id="t-fotos">Nuestros recuerdos</h2>
+    <p class="lead">Toca una foto para verla grande.</p>
+    <div class="gal">
+      <img src="assets/images.jpeg" alt="Recuerdo 1" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (1).jpeg" alt="Recuerdo 2" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (2).jpeg" alt="Recuerdo 3" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (3).jpeg" alt="Recuerdo 4" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (4).jpeg" alt="Recuerdo 5" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (5).jpeg" alt="Recuerdo 6" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (6).jpeg" alt="Recuerdo 7" loading="lazy" tabindex="0" role="button">
+      <img src="assets/HEI7GFVY55CMLG4SANRP6WJIOE.jpg" alt="Recuerdo 8" loading="lazy" tabindex="0" role="button">
+      <img src="assets/filters_quality(95)format(webp).webp" alt="Recuerdo 9" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (7).jpeg" alt="Recuerdo 10" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (8).jpeg" alt="Recuerdo 11" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (9).jpeg" alt="Recuerdo 12" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (10).jpeg" alt="Recuerdo 13" loading="lazy" tabindex="0" role="button">
+      <img src="assets/images (11).jpeg" alt="Recuerdo 14" loading="lazy" tabindex="0" role="button">
+    </div>
+  </section>
+
+  <!-- ===== CAPÍTULO 10 · CARTA FINAL (VA JUSTO DESPUÉS DE LA GALERÍA) ===== -->
+  <section class="sec" id="s4" data-track="final" aria-labelledby="t-s4">
+    <p class="kicker">Capítulo 10 · Para ti</p>
+    <h2 id="t-s4">Lo que quería decirte</h2>
+    <div class="letter">
+      <div id="text"></div>
+      <p class="sign" id="sign"></p>
+    </div>
+    <div class="track-row track-row--center">
+      <button class="track-chip" type="button" data-track-btn="final" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> ♫ Akane · Boku no Kokoro</button>
+      <span class="track-note">Acompaña la carta hasta el final</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Fin del experimento. Resultado: amistad confirmada.</p>
+  <p class="foot-small">Hecho con muchísimo cariño por tu mejor amigo, el pro hacker waza ✦</p>
+</footer>
 
 <!-- Foto ampliada a pantalla completa (oculta hasta que se toca una foto) -->
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada. Toca para cerrar." tabindex="-1" hidden>
   <img id="zoomImg" alt="">
 </div>
 
-<!-- Música de fondo: el primer audio de assets/ (OP de Dr. Stone) -->
-<audio id="bgm" src="assets/YTSave.to_YouTube_Media_34wlhlQpidc_ＴＶアニメ-Ｄｒ-ＳＴＯＮＥ-第2期OP-楽園-ノンクレジット映像-毎週木曜日-好評放送-配信中_009_vbr.mp3" loop preload="auto"></audio>
+<!-- Música: tres pistas. script.js cambia de una a otra según la sección -->
+<!-- 1) Opening de Dr. Stone: empieza al revivir y suena en Tabla, Dr. Stone y My Little Pony -->
+<audio id="bgm" data-track="drstone" src="assets/YTSave.to_YouTube_Media_34wlhlQpidc_ＴＶアニメ-Ｄｒ-ＳＴＯＮＥ-第2期OP-楽園-ノンクレジット映像-毎週木曜日-好評放送-配信中_009_vbr.mp3" loop preload="auto"></audio>
+<!-- 2) Red Swan: suena en Shingeki no Kyojin -->
+<audio id="bgm-shingeki" data-track="shingeki" src="assets/YTSave.to_YouTube_Media_r1XE8ON8fos_Red-Swan-Attack-on-Titan-anime-theme-進撃の巨人-Official-Lyric-Video-YOSHIKI-feat-HYD_008_vbr.mp3" loop preload="none"></audio>
+<!-- 3) Akane (Boku no Kokoro): suena desde Chiikawa hasta la carta final -->
+<audio id="bgm-final" data-track="final" src="assets/YTSave.to_YouTube_Media_enbtFW6tRPg_Boku-no-Kokoro-no-Yabai-Yatsu-The-Movie-Theme-Song-Akane-Sub-Español-AMV_009_vbr.mp3" loop preload="none"></audio>
 <button id="mute" type="button" aria-label="Pausar música" title="Pausar música" hidden>♪</button>
 
 <script src="script.js"></script>

@@ -2,6 +2,7 @@
 const C = {
   nombre: "Hanna",
   desde: "2026-07-01",
+  cumple: { mes: 12, dia: 28 }, // cumpleaños de Hanna: mes (1-12) y día
   elementos: [
     ["Ds", "Dr. Stone", "Ver a Senku y a los demás reconstruir la humanidad contigo, aunque el día pintara feo."],
     ["SnK", "Shingeki", "Tres murallas, titanes y un final que te hizo llorar y procesar durante semanas."],
@@ -24,44 +25,36 @@ const C = {
     "Te doy las gracias por haber sido un apoyo enorme para mí; te estoy agradecido de todo corazón. Igualmente yo puedo ser un apoyo para ti, soy tu mejor amigo después de todo.",
     "Todos esos momentos fueron hermosos con tu compañía. Tus audios todos chistosos diciéndome cualquier pendejada... y aunque no hacemos llamadas seguidas, al menos siempre tengo con quién hablar."
   ],
+  deseo: "Que nunca te falten motivos para sonreír, que la ciencia te acompañe y que sigamos siendo mejores amigos por muchos años más. ¡Te quiero, Hannita!",
   firma: "Tu mejor amigo, el pro hacker waza ✦"
 };
 // ======================
 
 (function () {
-  var $ = function (s) { return document.querySelector(s); };
+  var $ = function (s, ctx) { return (ctx || document).querySelector(s); };
+  var $$ = function (s, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(s)); };
   var fx = $("#fx"), title = $("#title");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   title.textContent = "PARA " + C.nombre.toUpperCase();
 
-  // ----- Música de fondo -----
-  // El volumen inicial es 0.4 y el botón #mute empieza oculto (atributo hidden en index.html).
-  var bgm = $("#bgm"), mute = $("#mute");
-  bgm.volume = 0.4;
-  function playBgm() {
-    // play() devuelve una promesa: si falta el archivo o el navegador lo bloquea, se ignora sin romper la página
-    try {
-      var p = bgm.play();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) {}
+  // ----- Adornos: si una imagen decorativa falta, se oculta sin dejar icono roto -----
+  // (La galería tiene su propio manejo más abajo: ahí la foto que falta se elimina.)
+  var SOFT_IMGS = "img.hero-deco, img.deco, img.shot, img.kitty-img";
+  function hideSoftImage(img) {
+    img.classList.add("broken");
+    var collage = img.closest ? img.closest(".collage") : null;
+    if (collage && !collage.querySelector("img:not(.broken)")) collage.classList.add("broken");
   }
-  mute.addEventListener("click", function () {
-    if (bgm.paused) {
-      // Música pausada -> reanudar
-      playBgm();
-      mute.classList.remove("off");
-      mute.setAttribute("aria-label", "Pausar música");
-      mute.title = "Pausar música";
-    } else {
-      // Música sonando -> pausar (se ve atenuado y tachado con .off)
-      bgm.pause();
-      mute.classList.add("off");
-      mute.setAttribute("aria-label", "Reanudar música");
-      mute.title = "Reanudar música";
-    }
+  window.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.matches && t.matches(SOFT_IMGS)) hideSoftImage(t);
+  }, true);
+  $$(SOFT_IMGS).forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) hideSoftImage(img);
   });
 
+  // ----- Partículas decorativas (capa #fx) -----
   function chips() {
     var r = title.getBoundingClientRect();
     for (var i = 0; i < 28; i++) {
@@ -76,7 +69,7 @@ const C = {
       setTimeout(function (el) { el.remove(); }.bind(null, c), 2400);
     }
   }
-  // Adorno: chispas de piedra que saltan desde una muralla al romperse
+  // Chispas de piedra que saltan desde una muralla al romperse
   function wallChips(x, y) {
     if (reduce) return;
     for (var i = 0; i < 18; i++) {
@@ -103,7 +96,229 @@ const C = {
       fx.appendChild(b);
     }
   }
+  // Explosión pequeña de símbolos alrededor de un punto (coordenadas de pantalla)
+  function miniBurst(x, y, symbols, count, dist) {
+    if (reduce) return;
+    dist = dist || 90;
+    count = count || 14;
+    symbols = symbols || ["✦", "♥", "✧"];
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement("div");
+      s.className = "sym";
+      s.textContent = symbols[i % symbols.length];
+      s.style.left = (x + rnd(-6, 6)) + "px";
+      s.style.top = (y + rnd(-6, 6)) + "px";
+      s.style.fontSize = rnd(13, 27) + "px";
+      s.style.setProperty("--x", rnd(-dist, dist) + "px");
+      s.style.setProperty("--y", rnd(-dist, dist * 0.7) + "px");
+      s.style.setProperty("--r", rnd(-220, 220) + "deg");
+      s.style.setProperty("--c", i % 2 ? "var(--accent)" : "var(--glow)");
+      fx.appendChild(s);
+      setTimeout(function (el) { el.remove(); }.bind(null, s), 2400);
+    }
+  }
 
+  // ----- Música: tres pistas que cambian solas según la sección -----
+  // Cada <audio> de index.html tiene su clave en data-track y cada sección indica
+  // con data-track="drstone|shingeki|final" qué pista le toca.
+  var TRACKS = {
+    drstone: { audio: $("#bgm"), nombre: "Opening de Dr. Stone" },
+    shingeki: { audio: $("#bgm-shingeki"), nombre: "Red Swan (Shingeki no Kyojin)" },
+    final: { audio: $("#bgm-final"), nombre: "Akane (Boku no Kokoro)" }
+  };
+  var mute = $("#mute");
+  var currentTrack = null, musicOn = false, started = false;
+  Object.keys(TRACKS).forEach(function (k) {
+    TRACKS[k].audio.volume = 0.4;
+    // Si el archivo de audio falla, se refleja como pausado sin romper la página
+    TRACKS[k].audio.addEventListener("error", function () {
+      if (currentTrack === k) failMusic();
+    });
+  });
+  function reflectMusic() {
+    mute.hidden = !started;
+    mute.classList.toggle("off", started && !musicOn);
+    mute.classList.toggle("playing", started && musicOn);
+    var name = currentTrack ? TRACKS[currentTrack].nombre : "";
+    var accion = musicOn ? "Pausar música" : "Reanudar música";
+    mute.setAttribute("aria-label", accion);
+    mute.title = accion + (name ? " · " + name : "");
+    $$("[data-track-btn]").forEach(function (b) {
+      var on = b.getAttribute("data-track-btn") === currentTrack;
+      b.classList.toggle("on", on);
+      b.classList.toggle("playing", on && started && musicOn);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function failMusic() { musicOn = false; reflectMusic(); }
+  function playAudio(key) {
+    var t = TRACKS[key];
+    if (!t) return;
+    try {
+      // play() devuelve una promesa: si falta el archivo o el navegador lo bloquea, se ignora
+      var p = t.audio.play();
+      if (p && p.catch) p.catch(function () { if (currentTrack === key) failMusic(); });
+    } catch (e) { failMusic(); }
+  }
+  // Cambia de pista. Si ya es la misma, NO reinicia: solo reanuda si estaba pausada.
+  function setTrack(key, forcePlay) {
+    if (!TRACKS[key]) return;
+    if (currentTrack === key) {
+      if (forcePlay) musicOn = true;
+      reflectMusic();
+      if (musicOn && TRACKS[key].audio.paused) playAudio(key);
+      return;
+    }
+    if (currentTrack && TRACKS[currentTrack]) TRACKS[currentTrack].audio.pause();
+    currentTrack = key;
+    if (forcePlay) musicOn = true;
+    reflectMusic();
+    if (musicOn) playAudio(key);
+  }
+  // Botón flotante ♪: pausa o reanuda la pista actual
+  mute.addEventListener("click", function () {
+    if (!started) return;
+    if (musicOn) {
+      musicOn = false;
+      if (currentTrack) TRACKS[currentTrack].audio.pause();
+      reflectMusic();
+    } else {
+      musicOn = true;
+      if (!currentTrack) currentTrack = "drstone";
+      reflectMusic();
+      if (TRACKS[currentTrack].audio.paused) playAudio(currentTrack);
+    }
+  });
+  // Chips de música de cada sección: eligen (o reanudan) esa pista
+  $$("[data-track-btn]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      started = true;
+      setTrack(b.getAttribute("data-track-btn"), true);
+    });
+  });
+
+  // ----- Cumpleaños (28 de diciembre; se calcula solo según la fecha del dispositivo) -----
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function estadoCumple(hoy) {
+    hoy = hoy || new Date();
+    var y = hoy.getFullYear(), MS = 86400000;
+    var hoyMid = new Date(y, hoy.getMonth(), hoy.getDate());
+    var anterior = new Date(y - 1, C.cumple.mes - 1, C.cumple.dia);
+    var desdeAnterior = Math.round((hoyMid - anterior) / MS);
+    // Todavía dentro de la semana de fiesta (aunque haya cruzado el año)
+    if (desdeAnterior >= 0 && desdeAnterior <= 7) return { tipo: desdeAnterior === 0 ? "hoy" : "pasado", dias: desdeAnterior };
+    var este = new Date(y, C.cumple.mes - 1, C.cumple.dia);
+    var diff = Math.round((este - hoyMid) / MS);
+    if (diff === 0) return { tipo: "hoy", dias: 0 };
+    if (diff > 0) return { tipo: "antes", dias: diff };
+    if (-diff <= 7) return { tipo: "pasado", dias: -diff };
+    var sig = new Date(y + 1, C.cumple.mes - 1, C.cumple.dia);
+    return { tipo: "antes", dias: Math.round((sig - hoyMid) / MS) };
+  }
+  var badge = $("#cumpleBadge"), cumpleTitle = $("#cumpleTitle"), cumpleLead = $("#cumpleLead");
+  function pintarCumple() {
+    var e = estadoCumple();
+    var fechaTxt = C.cumple.dia + " de " + MESES[C.cumple.mes - 1];
+    var esHoy = e.tipo === "hoy";
+    var n = e.dias;
+    document.body.classList.toggle("es-cumple", esHoy);
+    if (esHoy) {
+      badge.textContent = "🎂 ¡Hoy es el cumpleaños de " + C.nombre + "! · " + fechaTxt;
+      cumpleTitle.textContent = "¡Feliz cumpleaños, " + C.nombre + "! 🎂";
+      cumpleLead.textContent = "Hoy es " + fechaTxt + ", tu día. Sopla las velas, pide un deseo y recibe todo el cariño del mundo (o por lo menos el de tu mejor amigo).";
+    } else if (e.tipo === "pasado") {
+      badge.textContent = "🎂 El cumple de " + C.nombre + " fue hace " + n + (n === 1 ? " día" : " días") + " · " + fechaTxt;
+      cumpleTitle.textContent = "Ya fue tu cumple, " + C.nombre + " 🎂";
+      cumpleLead.textContent = "El " + fechaTxt + " fue tu día y lo seguimos celebrando: quedan " + n + (n === 1 ? " día" : " días") + " de fiesta. Sopla las velas otra vez, que los deseos se pueden repetir.";
+    } else {
+      badge.textContent = "🎂 " + (n === 1 ? "Falta 1 día" : "Faltan " + n + " días") + " para el cumple de " + C.nombre + " · " + fechaTxt;
+      cumpleTitle.textContent = "Ya casi es tu cumpleaños, " + C.nombre + " 🎂";
+      cumpleLead.textContent = (n === 1 ? "Falta 1 día" : "Faltan " + n + " días") + " para el " + fechaTxt + ". Dejé el pastel listo: ve encendiendo las velas y pide un deseo antes de tiempo.";
+    }
+    badge.classList.toggle("hoy", esHoy);
+  }
+  var cake = $("#cake"), blow = $("#blow"), wish = $("#wish"), wishText = $("#wishText");
+  wishText.textContent = C.deseo;
+  function setVelas(apagadas) {
+    cake.classList.toggle("out", apagadas);
+    wish.classList.toggle("show", apagadas);
+    blow.textContent = apagadas ? "Encender las velas 🕯️" : "Soplar las velas 🎂";
+    blow.setAttribute("aria-pressed", apagadas ? "true" : "false");
+    if (apagadas) {
+      var r = cake.getBoundingClientRect();
+      miniBurst(r.left + r.width / 2, r.top + 28, ["♥", "✦", "✧", "★", "♡"], 26, 125);
+      if (document.body.classList.contains("es-cumple")) miniBurst(window.innerWidth / 2, window.innerHeight * 0.4, ["♥", "✦", "★", "✧"], 22, 170);
+    }
+  }
+  blow.addEventListener("click", function () { setVelas(!cake.classList.contains("out")); });
+  pintarCumple();
+  // En el día del cumpleaños, la primera vez que aparece el pastel: confeti de bienvenida
+  if ("IntersectionObserver" in window) {
+    var bdayObs = new IntersectionObserver(function (en, o) {
+      if (en[0].isIntersecting) {
+        o.disconnect();
+        if (document.body.classList.contains("es-cumple")) {
+          var rc = cake.getBoundingClientRect();
+          miniBurst(rc.left + rc.width / 2, rc.top + rc.height / 2, ["♥", "✦", "★", "✧", "♡"], 34, 170);
+        }
+      }
+    }, { threshold: 0.35 });
+    bdayObs.observe(cake);
+  }
+
+  // ----- Índice de capítulos, progreso de lectura y cambio automático de música -----
+  var sections = $$("section.sec");
+  var pills = $$(".chapters a");
+  var chaptersNav = $(".chapters");
+  var progress = $("#progress");
+  var lastActive = "";
+  // Devuelve la sección que está bajo la línea y (o null si estamos en la portada/cinta)
+  function sectionAtPoint(y) {
+    var found = null;
+    for (var i = 0; i < sections.length; i++) {
+      var r = sections[i].getBoundingClientRect();
+      if (r.height === 0) continue; // secciones aún ocultas (display:none)
+      if (r.top <= y) found = sections[i]; else break;
+    }
+    return found;
+  }
+  function updateScrollUI() {
+    var doc = document.documentElement;
+    var max = Math.max(0, doc.scrollHeight - window.innerHeight);
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progress) progress.style.transform = "scaleX(" + p + ")";
+    if (!started) return;
+    var sec = sectionAtPoint(window.innerHeight * 0.45);
+    var id = sec ? sec.id : "inicio";
+    if (id !== lastActive) {
+      lastActive = id;
+      pills.forEach(function (a) {
+        var on = a.getAttribute("href") === "#" + id;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+      // Centrar la píldora activa dentro de la barra horizontal de capítulos
+      var act = $(".chapters a.active");
+      if (act && chaptersNav) {
+        var navR = chaptersNav.getBoundingClientRect(), actR = act.getBoundingClientRect();
+        var target = chaptersNav.scrollLeft + (actR.left - navR.left) - (navR.width - actR.width) / 2;
+        chaptersNav.scrollTo({ left: Math.max(0, target), behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+    var t = sec && sec.getAttribute("data-track");
+    if (t && t !== currentTrack) setTrack(t, false);
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; updateScrollUI(); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  updateScrollUI();
+
+  // ----- Revivir (portada) -----
   $("#revive").addEventListener("click", function () {
     this.disabled = true;
     this.style.display = "none";
@@ -115,11 +330,14 @@ const C = {
     bubbles();
     document.body.classList.add("on");
     // La música solo puede empezar tras un toque: aprovechamos este botón y mostramos el control
-    playBgm();
-    mute.hidden = false;
+    started = true;
+    setTrack("drstone", true);
+    updateScrollUI();
+    setTimeout(updateScrollUI, 80);
     setTimeout(function () { $("#s1").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 1400);
   });
 
+  // ----- Tabla periódica: cartas que se voltean -----
   var grid = $("#grid");
   C.elementos.forEach(function (e, i) {
     var b = document.createElement("button");
@@ -130,6 +348,43 @@ const C = {
     grid.appendChild(b);
   });
 
+  // ----- Laboratorio de Senku: mezclar los 3 pasos en orden -----
+  var labFlask = $("#labFlask"), labMsg = $("#labMsg"), labReset = $("#labReset"), labSteps = $$(".lab-step"), labLv = 0;
+  function labPaint() {
+    labFlask.style.setProperty("--lv", labLv);
+    labSteps.forEach(function (b, i) {
+      b.classList.toggle("ok", i < labLv);
+      b.disabled = labLv >= 3;
+    });
+    labReset.hidden = labLv === 0;
+    if (labLv === 0) labMsg.textContent = "Elige el paso 1 para empezar el experimento.";
+    else if (labLv === 1) labMsg.textContent = "Nivel 1 de 3: el líquido empieza a burbujear.";
+    else if (labLv === 2) labMsg.textContent = "Nivel 2 de 3: casi está, falta la chispa.";
+    else labMsg.textContent = "¡Reacción completada! Ciencia al 100 %, piedra al 0 %.";
+  }
+  labSteps.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      if (labLv >= 3) return;
+      if (i !== labLv) {
+        labMsg.textContent = "Ups: la ciencia pide orden. Vuelve al paso " + (labLv + 1) + ".";
+        if (!reduce) {
+          labFlask.classList.remove("shake");
+          void labFlask.offsetWidth;
+          labFlask.classList.add("shake");
+        }
+        return;
+      }
+      labLv++;
+      labPaint();
+      var r = labFlask.getBoundingClientRect();
+      if (labLv < 3) miniBurst(r.left + r.width / 2, r.top + r.height * 0.35, ["✦", "•", "✧", "○"], 10, 60);
+      else miniBurst(r.left + r.width / 2, r.top + r.height / 2, ["✦", "★", "♥", "✧", "•"], 26, 125);
+    });
+  });
+  labReset.addEventListener("click", function () { labLv = 0; labPaint(); });
+  labPaint();
+
+  // ----- Murallas de Shingeki: 6 toques a cada una -----
   var broken = 0;
   C.murallas.forEach(function (m) {
     var box = document.createElement("div");
@@ -153,6 +408,7 @@ const C = {
     $("#walls").appendChild(box);
   });
 
+  // ----- Medidor: mantener presionado hasta 10 mil millones por ciento -----
   var v = 0, holding = false, finished = false, raf = 0;
   var val = $("#val"), fill = $("#fill"), bar = $("#bar"), done = $("#done"), hold = $("#hold");
   var MAX = 1e10;
@@ -190,7 +446,7 @@ const C = {
   hold.addEventListener("keyup", stop);
   hold.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
-  // ----- El hechizo de la amistad: mini-juego de 8 chispas -----
+  // ----- El hechizo de la amistad: mini-juego de 8 chispas (My Little Pony) -----
   var magicStart = $("#magicStart"), stage = $("#stage"), magicScore = $("#magicScore");
   var sparkSymbols = ["✦", "♥", "★", "✿", "♪", "✧", "❀", "♡"];
   var TOTAL = 8, caught = 0;
@@ -230,6 +486,33 @@ const C = {
     });
   }
   magicStart.addEventListener("click", newGame);
+
+  // ----- Chiikawa: contador de mimos -----
+  var mimoBtn = $("#mimoBtn"), mimoNum = $("#mimoNum"), mimoMsg = $("#mimoMsg"), mimoCount = 0;
+  mimoBtn.addEventListener("click", function () {
+    mimoCount++;
+    mimoNum.textContent = mimoCount;
+    if (mimoCount === 1) mimoMsg.textContent = "¡Primer mimo recibido! Ya brilla de felicidad.";
+    else if (mimoCount === 5) mimoMsg.textContent = "¡Cinco mimos! Se ganó su carita más contenta.";
+    else if (mimoCount === 10) mimoMsg.textContent = "¡Diez mimos! Récord oficial de ternura desbloqueado.";
+    else if (mimoCount > 10) mimoMsg.textContent = "¡" + mimoCount + " mimos! No hay límite para las cosas ricas.";
+    else mimoMsg.textContent = "¡" + mimoCount + " mimos! Sigue así, que apenas calienta.";
+    var r = mimoBtn.getBoundingClientRect();
+    miniBurst(r.left + r.width / 2, r.top + r.height / 2, ["♥", "✿", "✦", "•", "♡"], 12, 85);
+  });
+
+  // ----- Rincón kawaii: ponerle o quitarle el moño a la paleta -----
+  var kitty = $("#kitty"), kittyMsg = $("#kittyMsg"), bowBtn = $("#bowBtn");
+  bowBtn.addEventListener("click", function () {
+    var on = kitty.classList.toggle("with-bow");
+    bowBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bowBtn.textContent = on ? "Quitarle el moño" : "Ponerle un moño 🎀";
+    kittyMsg.textContent = on ? "¡Moño puesto! Ahora sí está completamente kawaii." : "Moño guardado. La paleta sigue preciosa igual.";
+    if (on) {
+      var r = $(".kitty-palette").getBoundingClientRect();
+      miniBurst(r.right - 22, r.top + 20, ["🎀", "♥", "✦", "✿", "♡"], 18, 100);
+    }
+  });
 
   // ----- Galería: abrir la foto en grande y cerrarla al tocar -----
   var zoom = $("#zoom"), zoomImg = $("#zoomImg"), lastPhoto = null;
@@ -272,6 +555,7 @@ const C = {
     Array.prototype.forEach.call(secs, function (s) { revealObs.observe(s); });
   }
 
+  // ----- Carta final: se escribe sola al llegar a la sección -----
   var typed = false;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function write() {
@@ -289,5 +573,5 @@ const C = {
   }
   new IntersectionObserver(function (en, o) {
     if (en[0].isIntersecting && !typed) { typed = true; o.disconnect(); write(); }
-  }, { threshold: .5 }).observe($("#s4"));
+  }, { threshold: 0.15 }).observe($("#s4"));
 })();
